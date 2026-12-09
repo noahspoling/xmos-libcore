@@ -1,5 +1,6 @@
 static char rcsid[] = "$Id$";
 #include <stdarg.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -88,7 +89,8 @@ static void cvt_x(int code, va_list_box *box,
 static void cvt_p(int code, va_list_box *box,
 	int put(int c, void *cl), void *cl,
 	unsigned char flags[], int width, int precision) {
-	unsigned long m = (unsigned long)va_arg(box->ap, void*);
+	/* Not unsigned long: that is 32 bits on Win64 and would truncate the pointer. */
+	unsigned long long m = (unsigned long long)(uintptr_t)va_arg(box->ap, void*);
 	char buf[43];
 	char *p = buf + sizeof buf;
 	precision = INT_MIN;

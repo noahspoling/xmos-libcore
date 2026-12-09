@@ -3,6 +3,10 @@ static char rcsid[] = "$Id$" "\n$Id$";
 #include <stdio.h>
 #include "assert.h"
 #include "except.h"
+#ifdef WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
 #define T Except_T
 Except_Frame *Except_stack = NULL;
 void Except_raise(const T *e, const char *file,
