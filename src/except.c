@@ -5,7 +5,7 @@ static char rcsid[] = "$Id$" "\n$Id$";
 #include "except.h"
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
+#include <windows.h>   /* TlsAlloc / TlsGetValue / TlsSetValue */
 #endif
 #define T Except_T
 Except_Frame *Except_stack = NULL;

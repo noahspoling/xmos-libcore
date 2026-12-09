@@ -4,8 +4,9 @@
 /* No <windows.h> here: this header reaches game code that also includes
    raylib.h, and the two collide (Rectangle, CloseWindow, DrawText, ...).
    On Windows both locks are an SRWLOCK, which is exactly one pointer wide;
-   sync.c includes <windows.h> and checks that size. */
-#if !defined(_WIN32)
+   sync.c includes <windows.h> and checks that size.
+   Single-threaded builds need no native headers at all. */
+#if !defined(GRAMARYE_SYNC_SINGLE_THREADED) && !defined(_WIN32)
 #include <pthread.h>
 #endif
 

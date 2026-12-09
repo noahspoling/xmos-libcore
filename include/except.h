@@ -20,8 +20,9 @@ extern Except_Frame *Except_stack;
 extern const Except_T Assert_Failed;
 void Except_raise(const T *e, const char *file,int line);
 #ifdef WIN32
-/* <windows.h> lives in except.c, not here: it breaks consumers that also
-   include raylib.h, and defines `near`/`far` as empty macros. */
+/* windows.h stays in except.c: this header reaches every consumer, and
+   windows.h clashes with raylib (Rectangle, CloseWindow, ShowCursor) and
+   defines `near`/`far` as empty macros. */
 extern int Except_index;
 extern void Except_init(void);
 extern void Except_push(Except_Frame *fp);
