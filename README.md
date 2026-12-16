@@ -33,6 +33,7 @@ gramarye-libcore provides fundamental data structures and utilities used through
   - IntCoord hashing (2D integer coordinates)
   - Simple string hashing
 - **Threading**: Thread and semaphore abstractions (platform-specific implementations)
+- **Observable**: Push-based streams with RxJS-style operators (map, filter, tap, take, pipe) and a parallel map that runs on worker threads
 - **Exception handling**: Exception mechanism for error handling
 - **Formatting**: String formatting utilities
 

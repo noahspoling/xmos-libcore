@@ -18,6 +18,7 @@ extern bool test_atomic(void);
 extern bool test_thread(void);
 extern bool test_chan(void);
 extern bool test_hash(void);
+extern bool test_observable(void);
 
 static TestCase test_registry[] = {
     { "heap", test_heap },
@@ -27,6 +28,7 @@ static TestCase test_registry[] = {
     { "thread", test_thread },
     { "chan", test_chan },
     { "hash", test_hash },
+    { "observable", test_observable },
     { NULL, NULL }
 };
 
@@ -95,6 +97,7 @@ static void print_usage(const char *program_name) {
     printf("  --thread          Run thread tests only\n");
     printf("  --chan            Run channel tests only\n");
     printf("  --hash            Run hash function tests only\n");
+    printf("  --observable      Run observable tests only\n");
     printf("\nExamples:\n");
     printf("  %s                    # Run all tests\n", program_name);
     printf("  %s --all              # Run all tests\n", program_name);
@@ -133,6 +136,8 @@ int main(int argc, char *argv[]) {
             run_test_by_name("chan");
         } else if (strcmp(argv[1], "--hash") == 0) {
             run_test_by_name("hash");
+        } else if (strcmp(argv[1], "--observable") == 0) {
+            run_test_by_name("observable");
         } else {
             run_test_by_name(argv[1]);
         }
